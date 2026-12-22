@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carols on Christmas Eve – Song words | Tanilba Bay Baptist Church</title>
+<meta name="claude:search" content="A mobile song-words page for a Christmas Eve carols service. Opens on a dark crayon night-sky cover with an animated hand-drawn star and hand-lettered title, then the numbered carol list and lyrics over an animated crayon night sky. A Songs menu jumps between carols and Bible readings, with text size and light or dark mode. Also: carol sheet, lyrics booklet, order of service.">
+<meta name="description" content="Song words for Carols on Christmas Eve at Tanilba Bay Baptist Church.">
+<meta name="theme-color" content="#0A1747">
+<meta property="og:title" content="Carols on Christmas Eve – Song words">
+<meta property="og:description" content="Tanilba Bay Baptist Church">
+<meta property="og:image" content="assets/artwork.jpg">
+<script>
+/* pick the theme before anything draws: saved choice, else the phone's setting */
+(function(){var t;try{t=localStorage.getItem('carolTheme')}catch(e){}
+if(!t)t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+document.documentElement.dataset.theme=t;})();
+</script>
+<style>
+@font-face{font-family:"GFS Didot";font-weight:400;font-display:swap;src:url(assets/didot-400.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:400;font-display:swap;src:url(assets/montserrat-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:500;font-display:swap;src:url(assets/montserrat-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:600;font-display:swap;src:url(assets/montserrat-latin-600-normal.woff2) format("woff2")}
+:root{
+  --bg:#0A1747; --tex:url(assets/tex-dark.jpg); --ink:#FCFAF5; --title:#F7E6A8; --label:#A9BEEA; --soft:#C9D6F2;
+  --line:rgba(201,214,242,.18); --bar:rgba(8,19,64,.86); --cta-bg:#F7E6A8; --cta-ink:#13235F; --menu:#07113A;
+  --lyric:1.5rem; --lyric-ink:#FCFAF5;
+}
+:root[data-theme=light]{
+  --bg:#F4F7FA; --tex:url(assets/tex-light.jpg); --ink:#1E3A7B; --title:#1E3A7B; --label:#5A74AE; --soft:#4E66A0;
+  --line:rgba(30,58,123,.15); --bar:rgba(244,247,250,.9); --cta-bg:#1E3A7B; --cta-ink:#FFFFFF; --menu:#F4F7FA; --lyric-ink:#15171C;
+}
+html[data-size="1"]{--lyric:1.75rem}
+html[data-size="2"]{--lyric:2.05rem}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:hidden;scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;color:var(--ink);background:var(--bg);font-family:"Montserrat",system-ui,sans-serif;line-height:1.5;overflow-x:clip}
+a{color:inherit}
+/* fixed, seamless background: texture + live sky + dusk that clears as you scroll */
+.backdrop{position:fixed;inset:0;z-index:0;background:var(--bg) var(--tex) center/cover no-repeat;pointer-events:none}
+#sky{position:fixed;left:0;top:0;z-index:0;pointer-events:none;opacity:.7}
+.shade{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;background:rgba(5,11,36,.9)}
+:root[data-theme=light] .shade{background:rgba(250,251,253,.93)}
+.dusk{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(74,110,186,.55),rgba(46,80,160,.28) 55%,rgba(10,23,71,0))}
+:root[data-theme=light] .dusk{display:none}
+.wrap{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="backdrop"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="dusk" id="dusk"></div>
+<div class="shade" id="shade"></div>
+
+<style>
+.bar{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;gap:.5rem;
+  padding:calc(.6rem + env(safe-area-inset-top)) max(1rem,env(safe-area-inset-right)) .6rem max(1rem,env(safe-area-inset-left));
+  transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
+.bar.solid{background:var(--bar);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-color:var(--line)}
+.bar-title{flex:1;font-family:"GFS Didot",Didot,serif;font-size:1.15rem;letter-spacing:-.02em;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .25s}
+.bar.solid .bar-title{opacity:1}
+.icon-btn{appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 .85rem/1 "Montserrat",sans-serif;border-radius:999px;padding:0 .9rem;cursor:pointer;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:.5rem}
+.icon-btn svg{width:18px;height:18px}
+.icon-btn:focus-visible,a:focus-visible{outline:3px solid var(--title);outline-offset:2px}
+.burger i{display:block;width:18px;height:2px;background:currentColor;position:relative}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0;width:18px;height:2px;background:currentColor}
+.burger i::before{top:-6px}.burger i::after{top:6px}
+.sun{display:none}:root[data-theme=light] .sun{display:block}:root[data-theme=light] .moon{display:none}
+</style>
+<header class="bar" id="bar">
+  <a class="bar-title" href="#songs">Carols on Christmas Eve</a>
+  <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch light or dark mode">
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z" fill="currentColor"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+  </button>
+  <button class="icon-btn" id="sizeBtn" type="button" aria-label="Change text size">Aa</button>
+  <button class="icon-btn burger" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><i></i>Songs</button>
+</header>
+
+<style>
+.menu{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;background:var(--menu);color:var(--ink);
+  padding:calc(1rem + env(safe-area-inset-top)) 1.25rem calc(1.5rem + env(safe-area-inset-bottom));
+  transform:translateY(-100%);transition:transform .3s ease;visibility:hidden;overflow-y:auto}
+.menu.open{transform:none;visibility:visible}
+.menu-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
+.menu-logo{flex:none;width:52px;height:52px;padding:7px;border-radius:50%;background:#fff;object-fit:contain;margin-right:.75rem;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.menu-head p{display:flex;align-items:center;margin:0;font-family:"GFS Didot",Didot,serif;font-size:1.5rem;letter-spacing:-.02em}
+.song-list{list-style:none;margin:0;padding:0}
+.song-list a{display:flex;align-items:baseline;gap:.6rem;padding:.85rem .2rem;text-decoration:none;font-weight:500;font-size:1.1rem;border-bottom:1px solid var(--line)}
+.song-list .num{flex:none;min-width:1.9rem;font-weight:600;color:var(--title)}
+.song-list .nav-reading a{color:var(--soft);font-weight:400;font-size:1rem}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.75rem 1.25rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:1rem;border:1px solid var(--line);color:var(--ink)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+</style>
+<nav class="menu" id="menu" aria-label="Songs">
+  <div class="menu-head">
+    <p><img class="menu-logo" src="assets/tbbc-logo.png" alt="Tanilba Bay Baptist Church logo">Tonight's carols</p>
+    <button class="icon-btn" id="closeBtn" type="button">Close</button>
+  </div>
+  <ol class="song-list">
+<li><a href="#o-come-all-ye-faithful"><span class="num">1)</span>O Come All Ye Faithful</a></li>
+<li><a href="#o-come-o-come-emmanuel"><span class="num">2)</span>O come, O come, Emmanuel</a></li>
+<li class="nav-reading"><a href="#reading-isaiah-9-2-7"><span class="num">&#10022;</span>Bible reading: Isaiah 9:2-7</a></li>
+<li><a href="#angels-we-have-heard-on-high"><span class="num">3)</span>Angels we have heard on high</a></li>
+<li><a href="#hark-the-herald-angels-sing"><span class="num">4)</span>Hark the herald angels sing</a></li>
+<li><a href="#silent-night"><span class="num">5)</span>Silent Night</a></li>
+<li><a href="#o-holy-night"><span class="num">6)</span>O Holy Night</a></li>
+<li class="nav-reading"><a href="#reading-luke-2-1-7"><span class="num">&#10022;</span>Bible reading: Luke 2:1-7</a></li>
+<li><a href="#o-little-town-of-bethlehem"><span class="num">7)</span>O Little Town of Bethlehem</a></li>
+<li><a href="#we-three-kings"><span class="num">8)</span>We Three Kings</a></li>
+<li class="nav-reading"><a href="#reading-luke-2-8-20"><span class="num">&#10022;</span>Bible reading: Luke 2:8-20</a></li>
+<li><a href="#the-first-noel"><span class="num">9)</span>The First Noel</a></li>
+<li><a href="#joy-to-the-world"><span class="num">10)</span>Joy to the World</a></li>
+  </ol>
+  <div class="links">
+    <a class="btn" href="https://www.facebook.com/tanilbabaybaptist/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.6V14h2.8v8h3.1z"/></svg>Facebook</a>
+    <a class="btn" href="https://tanilbabaybaptistchurch.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 6h-3a15.7 15.7 0 00-1.3-3.6A8 8 0 0118.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 010-4h3.4a16.5 16.5 0 000 4H4.3zm.8 2h3a15.7 15.7 0 001.3 3.6A8 8 0 015.1 16zm3-8h-3a8 8 0 014.3-3.6C8.8 5.6 8.4 6.8 8.1 8zM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 010-4h4.6a14.7 14.7 0 010 4zm.3 5.6c.6-1.1 1-2.3 1.3-3.6h3a8 8 0 01-4.3 3.6zm1.7-5.6a16.5 16.5 0 000-4h3.4a8.2 8.2 0 010 4h-3.4z"/></svg>Church website</a>
+  </div>
+</nav>
+
+<div class="wrap">
+<style>
+.cover{overflow:hidden;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:calc(2.6rem + env(safe-area-inset-top)) 1.25rem 2rem;gap:clamp(.5rem,1.8svh,1.2rem);will-change:opacity}
+.star-wrap{position:relative;width:min(54vw,30svh,300px);aspect-ratio:497/402}
+.star-wrap img{position:relative;z-index:1;width:100%;height:100%;display:block}
+#rays{position:absolute;left:50%;top:50%;width:230%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:0}
+.kicker{position:relative;z-index:2;margin:calc(min(54vw,30svh,300px) * .3) 0 0;font-weight:500;font-size:clamp(.95rem,4vw,1.2rem);letter-spacing:.32em;text-transform:uppercase;color:var(--label)}
+.lettering{width:min(92vw,48svh,620px);aspect-ratio:929/379;background:url(assets/title-cream.png) center/contain no-repeat}
+:root[data-theme=light] .lettering{background-image:url(assets/title-ink.png)}
+.date{margin:0;font-weight:600;font-size:clamp(.85rem,3.6vw,1.05rem);letter-spacing:.26em;text-transform:uppercase;color:var(--title)}
+.titleblock{display:flex;flex-direction:column;align-items:center;gap:.45rem}
+.church{margin:0;font-weight:500;font-size:clamp(.8rem,3.4vw,1rem);letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
+.cta{margin-top:clamp(.6rem,3svh,1.8rem);display:inline-flex;align-items:center;gap:.6rem;min-height:56px;padding:.9rem 1.8rem;border-radius:999px;
+  background:var(--cta-bg);color:var(--cta-ink);text-decoration:none;font-weight:600;font-size:1.15rem;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cta svg{width:20px;height:20px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+</style>
+<section class="cover" id="top" aria-label="Welcome to Carols on Christmas Eve">
+  <div class="star-wrap"><canvas id="rays" aria-hidden="true"></canvas><img src="assets/star.png" alt=""></div>
+  <p class="kicker">Welcome to</p>
+  <div class="titleblock">
+    <h1 class="lettering" role="img" aria-label="Carols on Christmas Eve"></h1>
+    <p class="date"><time datetime="2026-12-24">24 December 2026</time></p>
+    <p class="church">Tanilba Bay Baptist Church</p>
+  </div>
+  <a class="cta" href="#songs">View the carols<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</section>
+
+<style>
+main{max-width:680px;margin:0 auto;padding:0 max(1.25rem,env(safe-area-inset-left)) 3rem}
+.contents{padding:3rem 0 1rem}
+.contents h2{margin:0 0 .5rem;font-family:"GFS Didot",Didot,serif;font-weight:400;font-size:clamp(2.4rem,10vw,3.2rem);letter-spacing:-.04em;color:var(--title)}
+.song,.reading{scroll-margin-top:72px}
+.song{padding:2.75rem 0 1rem;border-top:1px solid var(--line)}
+.contents + .song{border-top:0}
+.song h2{margin:0;font-family:"GFS Didot",Didot,"Bodoni 72","Bodoni MT",serif;font-weight:400;font-size:clamp(2.4rem,10vw,3.2rem);line-height:1.02;letter-spacing:-.04em;text-transform:uppercase;color:var(--title);text-wrap:balance}
+.song h2 .n{margin-right:.2em}
+.credit{text-wrap:pretty;margin:.5rem 0 1.5rem;color:var(--label);font-size:.85rem;line-height:1.5}
+.stanza{margin:0 0 2.6rem}
+.label{margin:0 0 .35rem;font-weight:600;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--label)}
+.lines{margin:0;font-size:var(--lyric);line-height:1.1;font-weight:500;letter-spacing:-1px;color:var(--lyric-ink)}
+.lines + .lines{margin-top:1.1em}
+.lines span{display:block;margin-bottom:.32em;text-wrap:pretty}
+.reading{margin:1.5rem 0;padding:1.4rem 1.25rem;border-radius:14px;background:color-mix(in srgb,var(--title) 10%,transparent);border:1px solid color-mix(in srgb,var(--title) 35%,transparent);text-align:center}
+.reading-kicker{margin:0;color:var(--label);font-weight:600;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase}
+.reading-ref{margin:.35rem 0 0;font-family:"GFS Didot",Didot,serif;font-size:1.9rem;letter-spacing:-.03em;color:var(--title)}
+.reading-link{margin-top:1rem}
+footer{text-align:center;padding:2.5rem 1.25rem calc(3rem + env(safe-area-inset-bottom));border-top:1px solid var(--line);max-width:680px;margin:0 auto}
+footer .foot-logo{display:block;width:124px;height:124px;padding:18px;border-radius:50%;background:#fff;object-fit:contain;margin:0 auto 1.1rem;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+footer p{margin:.3rem 0;color:var(--soft);font-size:.95rem}
+footer .links{justify-content:center}
+.small{font-size:.8rem!important}
+</style>
+<main>
+  <section class="contents" id="songs">
+    <h2>Tonight's carols</h2>
+    <ol class="song-list">
+<li><a href="#o-come-all-ye-faithful"><span class="num">1)</span>O Come All Ye Faithful</a></li>
+<li><a href="#o-come-o-come-emmanuel"><span class="num">2)</span>O come, O come, Emmanuel</a></li>
+<li class="nav-reading"><a href="#reading-isaiah-9-2-7"><span class="num">&#10022;</span>Bible reading: Isaiah 9:2-7</a></li>
+<li><a href="#angels-we-have-heard-on-high"><span class="num">3)</span>Angels we have heard on high</a></li>
+<li><a href="#hark-the-herald-angels-sing"><span class="num">4)</span>Hark the herald angels sing</a></li>
+<li><a href="#silent-night"><span class="num">5)</span>Silent Night</a></li>
+<li><a href="#o-holy-night"><span class="num">6)</span>O Holy Night</a></li>
+<li class="nav-reading"><a href="#reading-luke-2-1-7"><span class="num">&#10022;</span>Bible reading: Luke 2:1-7</a></li>
+<li><a href="#o-little-town-of-bethlehem"><span class="num">7)</span>O Little Town of Bethlehem</a></li>
+<li><a href="#we-three-kings"><span class="num">8)</span>We Three Kings</a></li>
+<li class="nav-reading"><a href="#reading-luke-2-8-20"><span class="num">&#10022;</span>Bible reading: Luke 2:8-20</a></li>
+<li><a href="#the-first-noel"><span class="num">9)</span>The First Noel</a></li>
+<li><a href="#joy-to-the-world"><span class="num">10)</span>Joy to the World</a></li>
+    </ol>
+  </section>
+<section class="song" id="o-come-all-ye-faithful">
+  <h2><span class="n">1)</span> O Come All Ye Faithful</h2>
+  <p class="credit">Words: John Francis Wade; tr. Frederick Oakeley &middot; Music: John Francis Wade &middot; Public domain</p>
+  <div class="stanza">
+    <p class="label">Verse 1</p>
+    <p class="lines"><span>O come all ye&nbsp;faithful</span><span>Joyful and&nbsp;triumphant</span><span>O come ye, O come ye to&nbsp;Bethlehem</span><span>Come and behold&nbsp;Him</span><span>Born the King of&nbsp;angels</span></p>
+  </div>
+  <div class="stanza refrain">
+    <p class="label">Refrain</p>
+    <p class="lines"><span>O come let us adore&nbsp;Him</span><span>O come let us adore&nbsp;Him</span><span>O come let us adore&nbsp;Him</span><span>Christ the&nbsp;Lord</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 2</p>
+    <p class="lines"><span>God of&nbsp;God</span><span>Light of Light&nbsp;eternal</span><span>Lo, He abhors not the virgin’s&nbsp;womb;</span><span>Son of the&nbsp;Father</span><span>Begotten not&nbsp;created</span></p>
+  </div>
+  <div class="stanza refrain">
+    <p class="label">Refrain</p>
+    <p class="lines"><span>O come let us adore&nbsp;Him</span><span>O come let us adore&nbsp;Him</span><span>O come let us adore&nbsp;Him</span><span>Christ the&nbsp;Lord</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 3</p>
+    <p class="lines"><span>Sing choirs of&nbsp;angels</span><span>Sing in&nbsp;exultation</span><span>Sing all ye bright hosts of heaven&nbsp;above</span><span>Glory to God, all glory in the&nbsp;highest</span></p>
+  </div>
+  <div class="stanza refrain">
+    <p class="label">Refrain</p>
+    <p class="lines"><span>O come let us adore&nbsp;Him</span><span>O come let us adore&nbsp;Him</span><span>O come let us adore&nbsp;Him</span><span>Christ the&nbsp;Lord</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 4</p>
+    <p class="lines"><span>Yes Lord we greet&nbsp;Thee</span><span>Born this happy&nbsp;morning</span><span>Jesus to Thee be the glory&nbsp;given</span><span>Word of the Father now in flesh&nbsp;appearing</span></p>
+  </div>
+  <div class="stanza refrain">
+    <p class="label">Refrain</p>
+    <p class="lines"><span>O come let us adore&nbsp;Him</span><span>O come let us adore&nbsp;Him</span><span>O come let us adore&nbsp;Him</span><span>Christ the&nbsp;Lord</span></p>
+  </div>
+</section>
+<section class="song" id="o-come-o-come-emmanuel">
+  <h2><span class="n">2)</span> O come, O come, Emmanuel</h2>
+  <p class="credit">Words: Original words (v. 1–2) translated by John M. Neale (1851); alt. and add. words (v. 3–5) by Steve Cook and Bob Kauflin &middot; Music: VENI EMMANUEL &middot; © 2014 Sovereign Grace Praise/BMI, Sovereign Grace Worship/ASCAP (adm. by Integrity Music). Sovereign Grace Music, a division of Sovereign Grace Churches. All rights reserved.</p>
+  <div class="stanza">
+    <p class="label">Verse 1</p>
+    <p class="lines"><span>O come, O come,&nbsp;Emmanuel</span><span>And ransom captive&nbsp;Israel</span><span>That mourns in lonely exile&nbsp;here</span><span>Until the Son of God&nbsp;appear</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 2</p>
+    <p class="lines"><span>O come, Thou, Dayspring from on&nbsp;high</span><span>And cause Thy light on us to&nbsp;rise</span><span>Disperse the gloomy clouds of&nbsp;night</span><span>And death’s dark shadow put to&nbsp;flight</span><span>Rejoice! Rejoice!&nbsp;Emmanuel</span><span>Shall come to thee, O&nbsp;Israel</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 3</p>
+    <p class="lines"><span>O come, O come, true prophet of the&nbsp;Lord</span><span>And turn the key to heaven’s&nbsp;door</span><span>Be Thou our comforter and&nbsp;guide</span><span>And lead us to the Father’s&nbsp;side</span><span>Rejoice! Rejoice!&nbsp;Emmanuel</span><span>Shall by His word our darkness&nbsp;dispel</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 4</p>
+    <p class="lines"><span>O come, our great High Priest, and&nbsp;intercede</span><span>Thy sacrifice, our only&nbsp;plea</span><span>The judgment we no longer&nbsp;fear</span><span>Thy precious blood has brought us&nbsp;near</span><span>Rejoice! Rejoice!&nbsp;Emmanuel</span><span>Has banished every fear of&nbsp;hell</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 5</p>
+    <p class="lines"><span>O Come, Thou King of nations&nbsp;bring</span><span>An end to all our&nbsp;suffering</span><span>Bid every pain and sorrow&nbsp;cease</span><span>And reign now as our Prince of&nbsp;Peace</span><span>Rejoice! Rejoice!&nbsp;Emmanuel</span><span>Rejoice! Rejoice!&nbsp;Emmanuel</span><span>Rejoice! Rejoice!&nbsp;Emmanuel</span><span>Shall come again with us to&nbsp;dwell</span></p>
+  </div>
+</section>
+<section class="reading" id="reading-isaiah-9-2-7">
+  <p class="reading-kicker">Bible reading</p>
+  <p class="reading-ref">Isaiah 9:2-7</p>
+  <a class="btn reading-link" href="https://www.biblegateway.com/passage/?search=Isaiah+9%3A2-7&amp;version=NIV" target="_blank" rel="noopener">Read Isaiah 9:2-7 (NIV)</a>
+</section>
+<section class="song" id="angels-we-have-heard-on-high">
+  <h2><span class="n">3)</span> Angels we have heard on high</h2>
+  <p class="credit">Words: Traditional French carol; tr. James Chadwick &middot; Music: Traditional French melody &middot; Public domain</p>
+  <div class="stanza">
+    <p class="label">Verse 1</p>
+    <p class="lines"><span>Angels we have heard on&nbsp;high</span><span>Sweetly singing through the&nbsp;night</span><span>And the mountains in&nbsp;reply</span><span>Echoing their brave&nbsp;delight</span></p>
+  </div>
+  <div class="stanza refrain">
+    <p class="label">Refrain</p>
+    <p class="lines"><span>Gloria, In excelsis&nbsp;Deo</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 2</p>
+    <p class="lines"><span>Shepherds, why this&nbsp;jubilee?</span><span>Why these songs of happy&nbsp;cheer</span><span>What great brightness did you&nbsp;see?</span><span>What glad tidings did you&nbsp;hear</span></p>
+  </div>
+  <div class="stanza refrain">
+    <p class="label">Refrain</p>
+    <p class="lines"><span>Gloria, In excelsis&nbsp;Deo</span><span>Gloria, In excelsis&nbsp;Deo</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 3</p>
+    <p class="lines"><span>Come to Bethlehem and&nbsp;see</span><span>Him whose birth the angels&nbsp;sing</span><span>Come, adore on bended&nbsp;knee</span><span>Christ the Lord, the newborn&nbsp;King</span></p>
+  </div>
+  <div class="stanza refrain">
+    <p class="label">Refrain</p>
+    <p class="lines"><span>Gloria, In excelsis&nbsp;Deo</span><span>Gloria, In excelsis&nbsp;Deo</span><span>Gloria, In excelsis&nbsp;Deo</span></p>
+  </div>
+</section>
+<section class="song" id="hark-the-herald-angels-sing">
+  <h2><span class="n">4)</span> Hark the herald angels sing</h2>
+  <p class="credit">Words: Charles Wesley &middot; Music: Felix Mendelssohn &middot; Public domain</p>
+  <div class="stanza">
+    <p class="label">Verse 1</p>
+    <p class="lines"><span>Hark the herald angels&nbsp;sing</span><span>&quot;Glory to the newborn&nbsp;King!</span><span>Peace on earth and mercy&nbsp;mild</span><span>God and sinners&nbsp;reconciled&quot;</span></p>
+    <p class="lines"><span>Joyful, all ye nations&nbsp;rise</span><span>Join the triumph of the&nbsp;skies</span><span>With the angelic host&nbsp;proclaim:</span><span>&quot;Christ is born in&nbsp;Bethlehem&quot;</span></p>
+    <p class="lines"><span>Hark! The herald angels&nbsp;sing</span><span>&quot;Glory to the newborn&nbsp;King!</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 2</p>
+    <p class="lines"><span>Christ by highest heav&#x27;n&nbsp;adored</span><span>Christ the everlasting&nbsp;Lord!</span><span>Late in time behold Him&nbsp;come</span><span>Offspring of a Virgin&#x27;s&nbsp;womb</span></p>
+    <p class="lines"><span>Veiled in flesh the Godhead&nbsp;see</span><span>Hail the incarnate&nbsp;Deity</span><span>Pleased as man with man to&nbsp;dwell</span><span>Jesus, our&nbsp;Emmanuel</span></p>
+    <p class="lines"><span>Hark! The herald angels&nbsp;sing</span><span>&quot;Glory to the newborn&nbsp;King!&quot;</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 3</p>
+    <p class="lines"><span>Hail the heav&#x27;n-born Prince of&nbsp;Peace!</span><span>Hail the Son of&nbsp;Righteousness!</span><span>Light and life to all He&nbsp;brings</span><span>Ris&#x27;n with healing in His&nbsp;wings</span></p>
+    <p class="lines"><span>Mild He lays His glory&nbsp;by</span><span>Born that man no more may&nbsp;die</span><span>Born to raise the sons of&nbsp;earth</span><span>Born to give them second&nbsp;birth</span></p>
+    <p class="lines"><span>Hark! The herald angels&nbsp;sing</span><span>&quot;Glory to the newborn&nbsp;King!&quot;</span></p>
+  </div>
+</section>
+<section class="song" id="silent-night">
+  <h2><span class="n">5)</span> Silent Night</h2>
+  <p class="credit">Words: Joseph Mohr; tr. John Freeman Young &middot; Music: Franz Xaver Gruber &middot; Public domain</p>
+  <div class="stanza">
+    <p class="label">Verse 1</p>
+    <p class="lines"><span>Silent night holy&nbsp;night</span><span>All is calm all is&nbsp;bright</span><span>Round yon virgin mother and&nbsp;child</span><span>Holy infant so tender and&nbsp;mild</span><span>Sleep in heavenly&nbsp;peace</span><span>Sleep in heavenly&nbsp;peace</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 2</p>
+    <p class="lines"><span>Silent night holy&nbsp;night</span><span>Son of God, source of&nbsp;light</span><span>Now lies crying in Bethlehem’s&nbsp;stall</span><span>Tiny Child Creator of&nbsp;all,</span><span>Infant, Saviour, and&nbsp;King!</span><span>Infant, Saviour, and&nbsp;King!</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 3</p>
+    <p class="lines"><span>Silent night holy&nbsp;night</span><span>Shepherds quake at the&nbsp;sight</span><span>Glories stream from Heaven&nbsp;afar</span><span>Heavenly hosts sing&nbsp;alleluia</span><span>Christ the Savior is&nbsp;born</span><span>Christ the Savior is&nbsp;born</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 4</p>
+    <p class="lines"><span>Silent night! Holy&nbsp;night!</span><span>Son of God, love&#x27;s pure&nbsp;light</span><span>shines anew from Your heavenly&nbsp;face,</span><span>greets the hour of redeeming&nbsp;grace,</span><span>Jesus, Lord at Your&nbsp;birth!</span><span>Jesus, Lord at Your&nbsp;birth!</span></p>
+  </div>
+</section>
+<section class="song" id="o-holy-night">
+  <h2><span class="n">6)</span> O Holy Night</h2>
+  <p class="credit">Words: Placide Cappeau; tr. John Sullivan Dwight &middot; Music: Adolphe Charles Adam &middot; Words: Public Domain; Music: Public Domain &middot; CCLI Song # 32015</p>
+  <div class="stanza">
+    <p class="label">Verse 1</p>
+    <p class="lines"><span>O holy night the stars are brightly&nbsp;shining</span><span>It is the night of the dear Savior&#x27;s&nbsp;birth</span><span>Long lay the world in sin and error&nbsp;pining</span><span>Till He appeared and the soul felt its&nbsp;worth</span><span>A thrill of hope the weary world&nbsp;rejoices</span><span>For yonder breaks a new and glorious&nbsp;morn</span></p>
+  </div>
+  <div class="stanza refrain">
+    <p class="label">Chorus 1</p>
+    <p class="lines"><span>Fall on your&nbsp;knees</span><span>O hear the angel&nbsp;voices</span><span>O night&nbsp;divine</span><span>O night when Christ was&nbsp;born</span><span>O night O holy&nbsp;night</span><span>O night&nbsp;divine</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 2</p>
+    <p class="lines"><span>Led by the light of faith serenely&nbsp;beaming</span><span>With glowing hearts by His cradle we&nbsp;stand</span><span>So led by light of a star sweetly&nbsp;gleaming</span><span>Here came the wise men from Orient&nbsp;land</span><span>The King of kings lay thus in lowly&nbsp;manger</span><span>In all our trials born to be our&nbsp;Friend</span></p>
+  </div>
+  <div class="stanza refrain">
+    <p class="label">Chorus 2</p>
+    <p class="lines"><span>He knows our&nbsp;need</span><span>To weakness is no&nbsp;stranger</span><span>Behold your&nbsp;King</span><span>Before Him lowly&nbsp;bend</span><span>Behold your&nbsp;King</span><span>Before Him lowly&nbsp;bend</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 3</p>
+    <p class="lines"><span>Truly He taught us to love one&nbsp;another</span><span>His law is love and His gospel is&nbsp;peace</span><span>Chains shall He break for the slave is our&nbsp;brother</span><span>And in His name all oppression shall&nbsp;cease</span><span>Sweet hymns of joy in grateful chorus raise&nbsp;we</span><span>Let all within us praise His holy&nbsp;name</span></p>
+  </div>
+  <div class="stanza refrain">
+    <p class="label">Chorus 3</p>
+    <p class="lines"><span>Christ is the&nbsp;Lord</span><span>O praise His name&nbsp;forever</span><span>His power and&nbsp;glory</span><span>Evermore proclaim</span><span>His power and&nbsp;glory</span><span>Evermore proclaim</span></p>
+  </div>
+</section>
+<section class="reading" id="reading-luke-2-1-7">
+  <p class="reading-kicker">Bible reading</p>
+  <p class="reading-ref">Luke 2:1-7</p>
+  <a class="btn reading-link" href="https://www.biblegateway.com/passage/?search=Luke+2%3A1-7&amp;version=NIV" target="_blank" rel="noopener">Read Luke 2:1-7 (NIV)</a>
+</section>
+<section class="song" id="o-little-town-of-bethlehem">
+  <h2><span class="n">7)</span> O Little Town of Bethlehem</h2>
+  <p class="credit">Written by Nathan Drake, Phillips Brooks &middot; <a href="https://songselect.ccli.com/songs/7197584/o-little-town-of-bethlehem" target="_blank" rel="noopener">CCLI Song # 7197584</a></p>
+  <div class="stanza">
+    <p class="label">Verse 1</p>
+    <p class="lines"><span>O little town of&nbsp;Bethlehem,</span><span>How still we see thee&nbsp;lie.</span><span>Above the deep and dreamless&nbsp;sleep</span><span>The silent stars go&nbsp;by.</span><span>Yet in thy dark streets&nbsp;shineth</span><span>The everlasting&nbsp;Light.</span><span>The hopes and fears of all the&nbsp;years</span><span>Are met in thee&nbsp;tonight.</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 2</p>
+    <p class="lines"><span>For Christ is born of&nbsp;Mary,</span><span>And gathered all&nbsp;above.</span><span>While mortals sleep, the angels&nbsp;keep</span><span>Their watch of wondering&nbsp;love.</span><span>O morning stars&nbsp;together</span><span>Proclaim the holy&nbsp;birth.</span><span>And praises sing to God the&nbsp;King,</span><span>And peace to men on&nbsp;earth.</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 3</p>
+    <p class="lines"><span>How silently, how&nbsp;silently,</span><span>The wondrous gift is&nbsp;given.</span><span>So God imparts to human&nbsp;hearts</span><span>The blessings of His&nbsp;heaven.</span><span>No ear may hear His&nbsp;coming,</span><span>But in this world of&nbsp;sin.</span><span>Where meek souls will receive Him&nbsp;still</span><span>The dear Christ enters&nbsp;in.</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 4</p>
+    <p class="lines"><span>Oh holy Child of&nbsp;Bethlehem,</span><span>Descend to us we&nbsp;pray.</span><span>Cast out our sin and enter&nbsp;in,</span><span>Be born to us&nbsp;today.</span><span>We hear the Christmas&nbsp;angels,</span><span>The great glad tidings&nbsp;tell.</span><span>Oh come to us, abide with&nbsp;us,</span><span>Our Lord&nbsp;Emmanuel.</span></p>
+  </div>
+</section>
+<section class="song" id="we-three-kings">
+  <h2><span class="n">8)</span> We Three Kings</h2>
+  <p class="credit">Written by Nathan Drake, John Henry Hopkins, Jr. &middot; <a href="https://songselect.ccli.com/songs/7197594/we-three-kings" target="_blank" rel="noopener">CCLI Song # 7197594</a></p>
+  <div class="stanza">
+    <p class="label">Verse 1</p>
+    <p class="lines"><span>We three kings of Orient&nbsp;are</span><span>Bearing gifts we traverse&nbsp;afar.</span><span>Field and fountain, moor and&nbsp;mountain,</span><span>Following yonder&nbsp;star</span></p>
+  </div>
+  <div class="stanza refrain">
+    <p class="label">Chorus</p>
+    <p class="lines"><span>Star of wonder, star of&nbsp;night,</span><span>Star with royal beauty&nbsp;bright.</span><span>Westward leading, still&nbsp;proceeding,</span><span>Guide us to thy Perfect&nbsp;Light.</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 2</p>
+    <p class="lines"><span>Born a King on Bethlehem&#x27;s&nbsp;plain,</span><span>Gold I bring to crown Him&nbsp;again.</span><span>King forever, ceasing&nbsp;never,</span><span>Over us all to reign.&nbsp;Oh-o</span></p>
+  </div>
+  <div class="stanza refrain">
+    <p class="label">Chorus</p>
+    <p class="lines"><span>Star of wonder, star of&nbsp;night,</span><span>Star with royal beauty&nbsp;bright.</span><span>Westward leading, still&nbsp;proceeding,</span><span>Guide us to thy Perfect&nbsp;Light.</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 3</p>
+    <p class="lines"><span>Frankincense to offer have&nbsp;I,</span><span>Incense owns a deity&nbsp;nigh.</span><span>Prayer and praising, all men&nbsp;raising,</span><span>Worship Him, God most high.&nbsp;Oh-o</span></p>
+  </div>
+  <div class="stanza refrain">
+    <p class="label">Chorus</p>
+    <p class="lines"><span>Star of wonder, star of&nbsp;night,</span><span>Star with royal beauty&nbsp;bright.</span><span>Westward leading, still&nbsp;proceeding,</span><span>Guide us to thy Perfect&nbsp;Light.</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 4</p>
+    <p class="lines"><span>Myrrh is mine, its bitter&nbsp;perfume,</span><span>Breathes of life of gathering&nbsp;gloom.</span><span>Sorrow, sighing, bleeding,&nbsp;dying,</span><span>Sealed in the stone cold tomb.&nbsp;Oh-o</span></p>
+  </div>
+  <div class="stanza refrain">
+    <p class="label">Chorus</p>
+    <p class="lines"><span>Star of wonder, star of&nbsp;night,</span><span>Star with royal beauty&nbsp;bright.</span><span>Westward leading, still&nbsp;proceeding,</span><span>Guide us to thy Perfect&nbsp;Light.</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 5</p>
+    <p class="lines"><span>Glorious now behold Him&nbsp;arise,</span><span>King and God and&nbsp;Sacrifice.</span><span>Alleluia, Alleluia,</span><span>Earth to heaven replies.&nbsp;Oh-o</span></p>
+  </div>
+</section>
+<section class="reading" id="reading-luke-2-8-20">
+  <p class="reading-kicker">Bible reading</p>
+  <p class="reading-ref">Luke 2:8-20</p>
+  <a class="btn reading-link" href="https://www.biblegateway.com/passage/?search=Luke+2%3A8-20&amp;version=NIV" target="_blank" rel="noopener">Read Luke 2:8-20 (NIV)</a>
+</section>
+<section class="song" id="the-first-noel">
+  <h2><span class="n">9)</span> The First Noel</h2>
+  <p class="credit">Written by Nathan Drake, original author unknown &middot; <a href="https://songselect.ccli.com/songs/7269882/the-first-noel" target="_blank" rel="noopener">CCLI Song # 7269882</a></p>
+  <div class="stanza">
+    <p class="label">Verse 1</p>
+    <p class="lines"><span>The first Noel the angel did&nbsp;say,</span><span>Was to certain poor&nbsp;shepherds</span><span>in fields as they&nbsp;lay.</span><span>In fields where they lay keeping their&nbsp;sheep,</span><span>On a cold winter’s night that was so&nbsp;deep.</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 2</p>
+    <p class="lines"><span>They look-ed up and saw a&nbsp;star,</span><span>Shining in the east beyond them&nbsp;far,</span><span>And to the earth it gave great&nbsp;light,</span><span>And so it continued both day and&nbsp;night.</span></p>
+  </div>
+  <div class="stanza refrain">
+    <p class="label">Refrain</p>
+    <p class="lines"><span>Noel, Noel, Noel,&nbsp;Noel</span><span>Born is the King of&nbsp;Israel.</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 3</p>
+    <p class="lines"><span>And by the light of that same&nbsp;star,</span><span>Three wise men came from country&nbsp;far;</span><span>To seek for a king was their&nbsp;intent,</span><span>And to follow the star wherever it&nbsp;went.</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 4</p>
+    <p class="lines"><span>This star drew nigh to the&nbsp;northwest,</span><span>O&#x27;er Bethlehem it took its&nbsp;rest,</span><span>And there it did both stop and&nbsp;stay</span><span>Right over the place where Jesus&nbsp;lay.</span></p>
+  </div>
+  <div class="stanza refrain">
+    <p class="label">Refrain</p>
+    <p class="lines"><span>Noel, Noel, Noel,&nbsp;Noel</span><span>Born is the King of&nbsp;Israel.</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 5</p>
+    <p class="lines"><span>Then entered in those wise men&nbsp;three,</span><span>full rev’rently upon their&nbsp;knee,</span><span>and offered there, in His&nbsp;presence,</span><span>their gold and myrrh and&nbsp;frankincense.</span></p>
+  </div>
+  <div class="stanza refrain">
+    <p class="label">Refrain</p>
+    <p class="lines"><span>Noel, Noel, Noel,&nbsp;Noel</span><span>Born is the King of&nbsp;Israel.</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 6</p>
+    <p class="lines"><span>Then let us all with one&nbsp;accord,</span><span>Sing praises to our heavenly&nbsp;Lord;</span><span>That hath made heaven and earth of&nbsp;naught,</span><span>And with His blood mankind hath&nbsp;bought.</span></p>
+  </div>
+  <div class="stanza refrain">
+    <p class="label">Refrain</p>
+    <p class="lines"><span>Noel, Noel, Noel,&nbsp;Noel</span><span>Born is the King of&nbsp;Israel.</span></p>
+  </div>
+</section>
+<section class="song" id="joy-to-the-world">
+  <h2><span class="n">10)</span> Joy to the World</h2>
+  <p class="credit">Words: Isaac Watts &middot; Music: Arr. Lowell Mason &middot; Public domain</p>
+  <div class="stanza">
+    <p class="label">Verse 1</p>
+    <p class="lines"><span>Joy to the world, the Lord is&nbsp;come!</span><span>Let earth receive her&nbsp;King;</span><span>Let every heart prepare Him&nbsp;room,</span><span>And Heaven and nature&nbsp;sing,</span></p>
+    <p class="lines"><span>And Heaven and nature&nbsp;sing,</span><span>And Heaven, and Heaven, and nature&nbsp;sing.</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 2</p>
+    <p class="lines"><span>Joy to the earth, the Savior&nbsp;reigns!</span><span>Let men their songs&nbsp;employ;</span><span>While fields and floods, rocks, hills and&nbsp;plains</span><span>Repeat the sounding&nbsp;joy,</span></p>
+    <p class="lines"><span>Repeat the sounding&nbsp;joy,</span><span>Repeat, repeat, the sounding&nbsp;joy.</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 3</p>
+    <p class="lines"><span>No more let sins and sorrows&nbsp;grow,</span><span>Nor thorns infest the&nbsp;ground</span><span>He comes to make His blessings&nbsp;flow</span><span>Far as the curse is&nbsp;found,</span></p>
+    <p class="lines"><span>Far as the curse is&nbsp;found,</span><span>Far as, far as the curse is&nbsp;found</span></p>
+  </div>
+  <div class="stanza">
+    <p class="label">Verse 4</p>
+    <p class="lines"><span>He rules the world with truth and&nbsp;grace,</span><span>And makes the nations&nbsp;prove</span><span>The glories of His&nbsp;righteousness,</span><span>And wonders of His&nbsp;love,</span></p>
+    <p class="lines"><span>And wonders of His&nbsp;love,</span><span>And wonders, wonders, of His&nbsp;love.</span></p>
+  </div>
+</section>
+  <style>
+  .signoff{padding:3rem 0 1rem;border-top:1px solid var(--line);text-align:center}
+  .nativity{width:min(100%,420px);margin:0 auto 2rem;aspect-ratio:760/814;border-radius:18px;overflow:hidden;background:#FCFAF5;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+  .nativity video,.nativity img{display:block;width:100%;height:100%;object-fit:cover}
+  .signoff h2{margin:0 0 1rem;font-family:"GFS Didot",Didot,serif;font-weight:400;font-size:clamp(2.4rem,10vw,3.2rem);line-height:1.02;letter-spacing:-.04em;color:var(--title);text-wrap:balance}
+  .signoff p{margin:0 auto 1rem;max-width:34em;font-size:1.12rem;line-height:1.5;color:var(--lyric-ink);text-wrap:pretty}
+  .signoff .from{margin-top:1.5rem;font-family:"GFS Didot",Didot,serif;font-size:1.35rem;color:var(--title)}
+  </style>
+  <section class="signoff" id="thanks">
+    <div class="nativity">
+      <video autoplay muted loop playsinline preload="none" poster="assets/nativity.jpg" aria-label="Animated crayon nativity scene: the star above the stable with Mary, Joseph and baby Jesus">
+        <source src="assets/nativity.mp4" type="video/mp4">
+        <img src="assets/nativity.jpg" alt="Crayon nativity scene: the star above the stable with Mary, Joseph and baby Jesus">
+      </video>
+    </div>
+    <h2>Merry Christmas</h2>
+    <p>Thank you for joining us. It was a joy to sing with you tonight, and we hope you leave with a full heart and a new thought or two about what Christmas is all about.</p>
+    <p>We'd love to see you again soon. If you've been thinking about giving church a go, the new year is a great time to start. Whether church is familiar or completely new to you, you'll be welcome here.</p>
+    <p class="from">Merry Christmas from all of us at Tanilba Bay Baptist Church</p>
+  </section>
+</main>
+
+<footer>
+  <img class="foot-logo" src="assets/tbbc-logo.png" alt="Tanilba Bay Baptist Church logo">
+  <p><strong>Tanilba Bay Baptist Church</strong></p>
+  <p>41 Beatty Blvd, Tanilba Bay NSW</p>
+  <p class="small">CCLI Licence # 29860</p>
+  <div class="links">
+    <a class="btn" href="https://www.facebook.com/tanilbabaybaptist/" target="_blank" rel="noopener">Facebook</a>
+    <a class="btn" href="https://tanilbabaybaptistchurch.com" target="_blank" rel="noopener">Church website</a>
+  </div>
+</footer>
+</div>
+
+<script src="assets/sky.js"></script>
+<script>
+{
+  const root = document.documentElement;
+  const menu = document.getElementById('menu'), menuBtn = document.getElementById('menuBtn'), closeBtn = document.getElementById('closeBtn');
+  const setMenu = (open) => { menu.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; if (open) closeBtn.focus(); };
+  menuBtn.addEventListener('click', () => setMenu(true));
+  closeBtn.addEventListener('click', () => { setMenu(false); menuBtn.focus(); });
+  menu.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+
+  let size = 0;
+  try { size = +localStorage.getItem('carolSize') || 0; } catch (e) {}
+  root.dataset.size = size;
+  document.getElementById('sizeBtn').addEventListener('click', () => { size = (size + 1) % 3; root.dataset.size = size; try { localStorage.setItem('carolSize', size); } catch (e) {} });
+
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    const t = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = t;
+    try { localStorage.setItem('carolTheme', t); } catch (e) {}
+    if (window.carolSky) window.carolSky.setMode(t);
+  });
+
+  // scroll: cover fades out, dusk clears and the night sky fades in
+  const cover = document.getElementById('top'), bar = document.getElementById('bar');
+  const sky = document.getElementById('sky'), dusk = document.getElementById('dusk'), shade = document.getElementById('shade');
+  let ticking = false;
+  const onScroll = () => {
+    const vh = window.innerHeight, y = window.scrollY, p = Math.min(1, Math.max(0, y / (vh * 0.7)));
+    sky.style.opacity = (0.7 * (1 - p)).toFixed(3);
+    dusk.style.opacity = (1 - p).toFixed(3);
+    shade.style.opacity = p.toFixed(3);
+    if (window.carolSky) window.carolSky.setActive(p < 1);
+    bar.classList.toggle('solid', y > vh * 0.55);
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  // slowly turning crayon rays behind the star
+  const rays = document.getElementById('rays'), rc = rays.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const rng = (seed) => { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  let lastTw = -1;
+  const drawRays = (now) => {
+    const t = reduce.matches ? 0 : (now / 1000) % 10;
+    const tw = Math.floor(t * 4), spinDeg = t * 6;
+    const key = tw + ':' + spinDeg.toFixed(1);
+    if (key !== lastTw) {
+      lastTw = key;
+      const dpr = Math.min(2, window.devicePixelRatio || 1), s = rays.clientWidth;
+      if (rays.width !== Math.round(s * dpr)) { rays.width = rays.height = Math.round(s * dpr); }
+      rc.setTransform(dpr, 0, 0, dpr, 0, 0); rc.clearRect(0, 0, s, s);
+      const c = s / 2, R = s / 2, spin = spinDeg * Math.PI / 180, n = 12;
+      rc.lineCap = 'round';
+      for (let i = 0; i < n; i++) {
+        const r = rng(i * 977 + tw * 31337 + 5), a = spin + (i / n) * Math.PI * 2, long = i % 2 === 0;
+        const r0 = R * 0.38, r1 = R * (long ? 0.7 : 0.54) * (0.85 + r() * 0.25);
+        for (let p = 0; p < 3; p++) {
+          const j = (r() - 0.5) * 0.05;
+          rc.beginPath(); rc.moveTo(c + Math.cos(a + j) * r0, c + Math.sin(a + j) * r0); rc.lineTo(c + Math.cos(a - j) * r1, c + Math.sin(a - j) * r1);
+          rc.strokeStyle = `rgba(255,228,92,${0.4 + r() * 0.4})`; rc.lineWidth = (long ? 4 : 3) * (0.6 + r() * 0.6) * (s / 500); rc.stroke();
+        }
+      }
+      for (let i = 0; i < 6; i++) {
+        const r = rng(i * 4447 + tw * 7 + 99), a = r() * Math.PI * 2, d = R * (0.5 + r() * 0.4), z = (6 + r() * 10) * (s / 700);
+        const x = c + Math.cos(a) * d, y = c + Math.sin(a) * d;
+        rc.strokeStyle = 'rgba(255,228,92,.8)'; rc.lineWidth = 2 * (s / 500);
+        rc.beginPath(); rc.moveTo(x - z, y); rc.lineTo(x + z, y); rc.moveTo(x, y - z); rc.lineTo(x, y + z); rc.stroke();
+      }
+    }
+    requestAnimationFrame(drawRays);
+  };
+  requestAnimationFrame(drawRays);
+}
+</script>
+</body>
+</html>
